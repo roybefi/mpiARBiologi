@@ -1,0 +1,341 @@
+import React, { useState } from 'react';
+import { BookOpen, Target, CheckSquare, RefreshCw, Maximize2, Award } from 'lucide-react';
+
+const App = () => {
+  const [activeTab, setActiveTab] = useState('tujuan');
+  const [answers, setAnswers] = useState({});
+  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [score, setScore] = useState(0);
+
+  // Data Soal Evaluasi
+  const questions = [
+    {
+      id: 1,
+      text: "Proses bertambahnya volume, massa, dan tinggi tanaman yang bersifat irreversible (tidak dapat balik) disebut...",
+      options: [
+        { id: 'A', text: "Perkembangan" },
+        { id: 'B', text: "Pertumbuhan" },
+        { id: 'C', text: "Perkecambahan" },
+        { id: 'D', text: "Diferensiasi" },
+        { id: 'E', text: "Spesialisasi" }
+      ],
+      correct: 'B'
+    },
+    {
+      id: 2,
+      text: "Tipe perkecambahan di mana kotiledon tetap berada di dalam tanah sementara plumula memanjang ke atas permukaan tanah disebut perkecambahan...",
+      options: [
+        { id: 'A', text: "Epigeal" },
+        { id: 'B', text: "Hipogeal" },
+        { id: 'C', text: "Radikula" },
+        { id: 'D', text: "Koleoptil" },
+        { id: 'E', text: "Skutelum" }
+      ],
+      correct: 'B'
+    },
+    {
+      id: 3,
+      text: "Hormon tumbuhan yang berperan dominan dalam pemanjangan sel, pembentukan akar adventif, dan dominansi apikal adalah...",
+      options: [
+        { id: 'A', text: "Sitokinin" },
+        { id: 'B', text: "Giberelin" },
+        { id: 'C', text: "Asam Absisat" },
+        { id: 'D', text: "Etilen" },
+        { id: 'E', text: "Auksin" }
+      ],
+      correct: 'E'
+    },
+    {
+      id: 4,
+      text: "Pertumbuhan sekunder pada tumbuhan dikotil, yang menyebabkan batang bertambah besar, terjadi karena aktivitas dari...",
+      options: [
+        { id: 'A', text: "Meristem apikal" },
+        { id: 'B', text: "Kambium vaskuler" },
+        { id: 'C', text: "Xilem primer" },
+        { id: 'D', text: "Floem primer" },
+        { id: 'E', text: "Perisikel" }
+      ],
+      correct: 'B'
+    },
+    {
+      id: 5,
+      text: "Pertumbuhan tumbuhan yang sangat cepat di tempat gelap namun dengan kondisi batang yang lemah, pucat, dan daun tidak berkembang sempurna disebut...",
+      options: [
+        { id: 'A', text: "Etiolasi" },
+        { id: 'B', text: "Fototropisme" },
+        { id: 'C', text: "Dormansi" },
+        { id: 'D', text: "Vernalisasi" },
+        { id: 'E', text: "Fotoperiodisme" }
+      ],
+      correct: 'A'
+    }
+  ];
+
+  const handleOptionSelect = (qId, optionId) => {
+    if (isSubmitted) return;
+    setAnswers({ ...answers, [qId]: optionId });
+  };
+
+  const handleSubmitQuiz = () => {
+    let currentScore = 0;
+    questions.forEach(q => {
+      if (answers[q.id] === q.correct) {
+        currentScore += 20; // 5 questions, 20 points each = 100 max
+      }
+    });
+    setScore(currentScore);
+    setIsSubmitted(true);
+  };
+
+  const handleResetQuiz = () => {
+    setAnswers({});
+    setIsSubmitted(false);
+    setScore(0);
+  };
+
+  return (
+    <div className="min-h-screen bg-slate-100 flex items-center justify-center p-4 font-sans">
+      {/* 16:9 Mockup Container */}
+      <div 
+        className="w-full max-w-[1600px] bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col relative"
+        style={{ aspectRatio: '16/9' }}
+      >
+        {/* Header Section */}
+        <header className="bg-emerald-700 text-white p-4 flex justify-between items-center z-10 shadow-md h-[10%]">
+          <div>
+            <h1 className="text-2xl font-bold tracking-wide flex items-center gap-2">
+              <span className="text-emerald-300">🌿</span> Biologi Fase F: Pertumbuhan & Perkembangan Tumbuhan
+            </h1>
+          </div>
+          <div className="text-right text-emerald-100">
+            <p className="text-sm font-semibold">Oleh: Roy Befi Bilfillyan, S.Pd.</p>
+            <p className="text-xs">SMAN 1 Gending</p>
+          </div>
+        </header>
+
+        {/* Main Content: 50/50 Split */}
+        <div className="flex flex-1 h-[90%] overflow-hidden">
+          
+          {/* LEFT PANEL: Navigation & Content */}
+          <div className="w-1/2 flex flex-col bg-emerald-50/50 border-r border-emerald-200">
+            {/* Tabs */}
+            <div className="flex border-b border-emerald-200 bg-white">
+              <button 
+                onClick={() => setActiveTab('tujuan')}
+                className={`flex-1 py-4 px-2 font-medium flex items-center justify-center gap-2 transition-colors ${activeTab === 'tujuan' ? 'text-emerald-700 border-b-4 border-emerald-600 bg-emerald-50' : 'text-slate-500 hover:bg-slate-50 hover:text-emerald-600'}`}
+              >
+                <Target size={18} /> Tujuan
+              </button>
+              <button 
+                onClick={() => setActiveTab('materi')}
+                className={`flex-1 py-4 px-2 font-medium flex items-center justify-center gap-2 transition-colors ${activeTab === 'materi' ? 'text-emerald-700 border-b-4 border-emerald-600 bg-emerald-50' : 'text-slate-500 hover:bg-slate-50 hover:text-emerald-600'}`}
+              >
+                <BookOpen size={18} /> Materi
+              </button>
+              <button 
+                onClick={() => setActiveTab('evaluasi')}
+                className={`flex-1 py-4 px-2 font-medium flex items-center justify-center gap-2 transition-colors ${activeTab === 'evaluasi' ? 'text-emerald-700 border-b-4 border-emerald-600 bg-emerald-50' : 'text-slate-500 hover:bg-slate-50 hover:text-emerald-600'}`}
+              >
+                <CheckSquare size={18} /> Evaluasi
+              </button>
+            </div>
+
+            {/* Tab Content Area (Scrollable) */}
+            <div className="flex-1 overflow-y-auto p-8 scrollbar-thin scrollbar-thumb-emerald-300">
+              
+              {/* CONTENT: TUJUAN */}
+              {activeTab === 'tujuan' && (
+                <div className="animate-fade-in">
+                  <h2 className="text-2xl font-bold text-emerald-800 mb-6 border-b-2 border-emerald-200 pb-2">Tujuan Pembelajaran</h2>
+                  <div className="bg-white rounded-xl p-6 shadow-sm border border-emerald-100">
+                    <p className="text-slate-600 mb-4">Setelah mempelajari materi interaktif ini, peserta didik Kelas XII diharapkan mampu:</p>
+                    <ul className="space-y-4">
+                      {[
+                        "Menjelaskan pengertian pertumbuhan dan perkembangan pada tumbuhan dengan tepat.",
+                        "Mengidentifikasi letak dan fungsi meristem apikal serta kambium dalam proses pertumbuhan primer dan sekunder.",
+                        "Menganalisis perbedaan antara perkecambahan epigeal dan hipogeal beserta contoh tumbuhannya.",
+                        "Mengevaluasi peran faktor internal (gen, fitohormon) dan faktor eksternal (cahaya, air, suhu, nutrisi) terhadap proses fisiologi tumbuhan."
+                      ].map((item, index) => (
+                        <li key={index} className="flex items-start gap-3">
+                          <span className="flex-shrink-0 w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-sm">
+                            {index + 1}
+                          </span>
+                          <span className="text-slate-700 leading-relaxed">{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              )}
+
+              {/* CONTENT: MATERI */}
+              {activeTab === 'materi' && (
+                <div className="animate-fade-in space-y-6">
+                  <h2 className="text-2xl font-bold text-emerald-800 mb-2 border-b-2 border-emerald-200 pb-2">Uraian Materi</h2>
+                  
+                  <div className="bg-white rounded-xl p-5 shadow-sm border border-emerald-100">
+                    <h3 className="text-lg font-bold text-emerald-700 mb-2">1. Konsep Dasar</h3>
+                    <p className="text-slate-700 mb-3"><strong className="text-emerald-900">Pertumbuhan:</strong> Proses pertambahan volume, ukuran, dan jumlah sel yang bersifat <em>irreversible</em> (tidak dapat balik) dan dapat diukur secara kuantitatif.</p>
+                    <p className="text-slate-700"><strong className="text-emerald-900">Perkembangan:</strong> Proses menuju kedewasaan yang bersifat kualitatif (tidak dapat diukur dengan angka), ditandai dengan munculnya organ reproduksi (bunga/buah).</p>
+                  </div>
+
+                  <div className="bg-white rounded-xl p-5 shadow-sm border border-emerald-100">
+                    <h3 className="text-lg font-bold text-emerald-700 mb-2">2. Perkecambahan</h3>
+                    <ul className="list-disc pl-5 text-slate-700 space-y-2">
+                      <li><strong>Epigeal:</strong> Kotiledon terangkat ke atas permukaan tanah akibat pemanjangan hipokotil (contoh: Kacang hijau).</li>
+                      <li><strong>Hipogeal:</strong> Kotiledon tetap di dalam tanah akibat pemanjangan epikotil (contoh: Jagung, kacang kapri).</li>
+                    </ul>
+                  </div>
+
+                  <div className="bg-white rounded-xl p-5 shadow-sm border border-emerald-100">
+                    <h3 className="text-lg font-bold text-emerald-700 mb-2">3. Jenis Pertumbuhan</h3>
+                    <ul className="list-disc pl-5 text-slate-700 space-y-2">
+                      <li><strong>Primer:</strong> Terjadi di meristem apikal (ujung akar dan batang), menyebabkan tanaman bertambah panjang/tinggi.</li>
+                      <li><strong>Sekunder:</strong> Terjadi pada tumbuhan dikotil akibat aktivitas kambium vaskuler, menyebabkan batang bertambah besar.</li>
+                    </ul>
+                  </div>
+
+                  <div className="bg-white rounded-xl p-5 shadow-sm border border-emerald-100">
+                    <h3 className="text-lg font-bold text-emerald-700 mb-2">4. Faktor yang Mempengaruhi</h3>
+                    <div className="grid grid-cols-2 gap-4">
+                      <div className="bg-emerald-50 p-3 rounded-lg">
+                        <h4 className="font-bold text-sm text-emerald-800 mb-1">Internal</h4>
+                        <p className="text-xs text-slate-600">Gen dan Hormon (Auksin, Giberelin, Sitokinin, Asam Absisat, Etilen).</p>
+                      </div>
+                      <div className="bg-emerald-50 p-3 rounded-lg">
+                        <h4 className="font-bold text-sm text-emerald-800 mb-1">Eksternal</h4>
+                        <p className="text-xs text-slate-600">Air, Cahaya (mempengaruhi etiolasi), Suhu, Nutrisi, dan Kelembapan.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* CONTENT: EVALUASI */}
+              {activeTab === 'evaluasi' && (
+                <div className="animate-fade-in">
+                  <div className="flex justify-between items-center mb-6 border-b-2 border-emerald-200 pb-2">
+                    <h2 className="text-2xl font-bold text-emerald-800">Evaluasi Pemahaman</h2>
+                    {isSubmitted && (
+                      <span className="px-4 py-1 bg-emerald-100 text-emerald-800 rounded-full font-bold text-lg flex items-center gap-2">
+                        <Award size={20} /> Nilai: {score}
+                      </span>
+                    )}
+                  </div>
+                  
+                  <div className="space-y-6 pb-8">
+                    {questions.map((q, idx) => (
+                      <div key={q.id} className="bg-white rounded-xl p-5 shadow-sm border border-emerald-100">
+                        <p className="font-semibold text-slate-800 mb-4">
+                          {idx + 1}. {q.text}
+                        </p>
+                        <div className="space-y-2">
+                          {q.options.map((opt) => {
+                            const isSelected = answers[q.id] === opt.id;
+                            let optionClass = "border-slate-200 hover:border-emerald-400 hover:bg-emerald-50 text-slate-600 cursor-pointer";
+                            
+                            if (isSelected) {
+                              optionClass = "border-emerald-500 bg-emerald-100 text-emerald-800 font-medium";
+                            }
+                            
+                            if (isSubmitted) {
+                              optionClass = "cursor-default text-slate-500 border-slate-200 opacity-60";
+                              if (opt.id === q.correct) {
+                                optionClass = "border-green-500 bg-green-100 text-green-800 font-bold opacity-100";
+                              } else if (isSelected && opt.id !== q.correct) {
+                                optionClass = "border-red-500 bg-red-100 text-red-800 font-bold opacity-100";
+                              }
+                            }
+
+                            return (
+                              <div 
+                                key={opt.id}
+                                onClick={() => handleOptionSelect(q.id, opt.id)}
+                                className={`flex items-center p-3 rounded-lg border-2 transition-all ${optionClass}`}
+                              >
+                                <span className="w-8 h-8 rounded bg-white border border-inherit flex items-center justify-center mr-3 font-bold flex-shrink-0">
+                                  {opt.id}
+                                </span>
+                                <span className="text-sm md:text-base">{opt.text}</span>
+                              </div>
+                            )
+                          })}
+                        </div>
+                        {isSubmitted && (
+                          <div className="mt-3 text-sm">
+                            {answers[q.id] === q.correct ? (
+                              <span className="text-green-600 font-medium flex items-center gap-1">✓ Jawaban Anda Benar</span>
+                            ) : (
+                              <span className="text-red-500 font-medium flex items-center gap-1">✗ Jawaban kurang tepat. Kunci: {q.correct}</span>
+                            )}
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Action Buttons */}
+                  <div className="sticky bottom-0 bg-emerald-50 pt-4 pb-4 border-t border-emerald-200 flex gap-4">
+                    {!isSubmitted ? (
+                      <button 
+                        onClick={handleSubmitQuiz}
+                        disabled={Object.keys(answers).length < questions.length}
+                        className="w-full bg-emerald-600 text-white font-bold py-3 px-6 rounded-xl hover:bg-emerald-700 disabled:bg-slate-300 disabled:cursor-not-allowed transition-colors shadow-md"
+                      >
+                        Kirim Jawaban
+                      </button>
+                    ) : (
+                      <button 
+                        onClick={handleResetQuiz}
+                        className="w-full bg-slate-700 text-white font-bold py-3 px-6 rounded-xl hover:bg-slate-800 transition-colors shadow-md flex items-center justify-center gap-2"
+                      >
+                        <RefreshCw size={18} /> Coba Lagi
+                      </button>
+                    )}
+                  </div>
+
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* RIGHT PANEL: 3D/AR Simulation */}
+          <div className="w-1/2 h-full bg-slate-900 relative p-4 flex flex-col">
+            <div className="flex justify-between items-center mb-3">
+              <h2 className="text-xl font-bold text-emerald-400 flex items-center gap-2">
+                <span>🧊</span> Simulasi 3D & AR Interaktif
+              </h2>
+              <span className="text-xs text-slate-400 flex items-center gap-1 bg-slate-800 px-2 py-1 rounded">
+                <Maximize2 size={12} /> Seret untuk memutar
+              </span>
+            </div>
+            
+            <div className="flex-1 bg-black rounded-2xl overflow-hidden shadow-inner relative border border-slate-700 group">
+              {/* Embed Assemblr Edu */}
+              <iframe 
+                src='https://viewer.assemblrworld.com/Embed/-AxkleyJWa8khfQeqZAY' 
+                allow="camera; microphone; gyroscope; accelerometer; magnetometer; xr-spatial-tracking; fullscreen" 
+                allowFullScreen
+                title="Simulasi Pertumbuhan Tumbuhan 3D"
+                className="w-full h-full border-0 absolute inset-0 z-10"
+              />
+              
+              {/* Fallback loading/placeholder style behind iframe */}
+              <div className="absolute inset-0 flex flex-col items-center justify-center text-slate-500 z-0">
+                <RefreshCw size={40} className="animate-spin mb-4 opacity-20" />
+                <p>Memuat engine 3D/AR...</p>
+              </div>
+            </div>
+            
+            <p className="text-center text-slate-500 text-xs mt-3">
+              Gunakan kursor untuk memutar objek 3D. Untuk mode Augmented Reality (AR), pastikan perangkat mendukung webXR.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default App;
